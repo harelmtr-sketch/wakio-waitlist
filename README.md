@@ -2,17 +2,6 @@
 
 Landing page for Wakio, an iOS morning-routine alarm. Visitors take a four-question quiz, then join the early-access list.
 
-Production stays on `main` until a redesign is chosen. Style previews live on the preview branch.
-
-## Preview styles
-
-The preview deployment has a style switcher and direct links:
-
-- Style 1, match the app: `/?style=1` or `/1`
-- Style 2, dark mode: `/?style=2` or `/2`
-- Style 3, warm glow: `/?style=3` or `/3`
-- Style 4, lock screen: `/?style=4` or `/4`
-
 ## Local preview
 
 ```bash
@@ -49,5 +38,5 @@ Do not write test rows. If an insert must be tested, use source `preview-test`.
 
 - `src/fonts/Figtree.ttf` — app typeface
 - `public/brand/app-icon.png` — app icon
-- `public/screens/` — real iPhone app screenshots
+- `public/screens/g1.jpg` — original app screenshot sheet; the hero shows the home screen panel
 - `public/og.jpg` — link preview image

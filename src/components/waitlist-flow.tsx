@@ -13,31 +13,11 @@ import {
   type Answers,
   type QuestionKey,
 } from "@/lib/quiz";
-import type { StyleId } from "@/lib/styles";
 import { isValidEmail, submitWaitlist } from "@/lib/waitlist";
 
 type Step = "hero" | "quiz" | "signup" | "success";
 
-const SCREEN_BY_STYLE: Record<StyleId, { src: string; alt: string }> = {
-  "1": {
-    src: "/screens/home.jpg",
-    alt: "Wakio home screen showing a 6:00 alarm and the first morning step, Workout.",
-  },
-  "2": {
-    src: "/screens/timer.jpg",
-    alt: "Wakio countdown screen for Get dressed, with 10:00 remaining.",
-  },
-  "3": {
-    src: "/screens/ready.jpg",
-    alt: "Wakio finish screen reading You’re ready, with a 3-day streak.",
-  },
-  "4": {
-    src: "/screens/home.jpg",
-    alt: "Wakio home screen showing a 6:00 alarm and Ready by 7:15.",
-  },
-};
-
-export function WaitlistFlow({ style }: { style: StyleId }) {
+export function WaitlistFlow() {
   const [step, setStep] = useState<Step>("hero");
   const [quizIndex, setQuizIndex] = useState(0);
   const [answers, setAnswers] = useState<Answers>({});
@@ -47,26 +27,9 @@ export function WaitlistFlow({ style }: { style: StyleId }) {
   const [submitting, setSubmitting] = useState(false);
 
   const question = QUESTIONS[quizIndex];
-  const screen = SCREEN_BY_STYLE[style];
   const emailRef = useRef<HTMLInputElement>(null);
 
   const progress = useMemo(() => `${quizIndex + 1}/4`, [quizIndex]);
-
-  useEffect(() => {
-    const colors: Record<StyleId, string> = {
-      "1": "#ffffff",
-      "2": "#1a1b1f",
-      "3": "#f7f4ee",
-      "4": "#ffffff",
-    };
-    let meta = document.querySelector('meta[name="theme-color"]');
-    if (!meta) {
-      meta = document.createElement("meta");
-      meta.setAttribute("name", "theme-color");
-      document.head.appendChild(meta);
-    }
-    meta.setAttribute("content", colors[style]);
-  }, [style]);
 
   useEffect(() => {
     if (step === "signup") emailRef.current?.focus();
@@ -129,11 +92,7 @@ export function WaitlistFlow({ style }: { style: StyleId }) {
   }
 
   return (
-    <div
-      className={style === "2" ? "shell dark" : "shell"}
-      data-style={style}
-      data-step={step}
-    >
+    <div className="shell" data-step={step}>
       <a className="skip-link" href="#main">
         Skip to content
       </a>
@@ -141,7 +100,6 @@ export function WaitlistFlow({ style }: { style: StyleId }) {
       {step === "hero" ? (
         <FadeIn>
           <section className="hero" id="main" aria-labelledby="hero-title">
-            <div className="hero-sky" aria-hidden="true" />
             <div className="hero-copy">
               <img
                 className="hero-icon"
@@ -150,19 +108,9 @@ export function WaitlistFlow({ style }: { style: StyleId }) {
                 height={72}
                 alt=""
               />
-              {style === "4" ? (
-                <>
-                  <h1 id="hero-title" className="hero-time">
-                    <span className="sr-only">Wakio alarm at </span>
-                    6:00
-                  </h1>
-                  <p className="hero-ready">Ready by 7:15</p>
-                </>
-              ) : (
-                <h1 id="hero-title" translate="no">
-                  Wakio
-                </h1>
-              )}
+              <h1 id="hero-title" translate="no">
+                Wakio
+              </h1>
               <p className="pitch">
                 One alarm, then a countdown for each step of your morning. Miss a
                 check-in and it rings again.
@@ -175,7 +123,10 @@ export function WaitlistFlow({ style }: { style: StyleId }) {
               </a>
             </div>
             <div className="hero-phone">
-              <IphoneMockup src={screen.src} alt={screen.alt} priority />
+              <IphoneMockup
+                alt="Wakio home screen showing a 6:00 alarm and the first morning step, Workout."
+                priority
+              />
             </div>
           </section>
         </FadeIn>

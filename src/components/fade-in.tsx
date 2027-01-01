@@ -1,7 +1,6 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { BlurFade } from "@/components/ui/blur-fade";
 
 function subscribe(onStoreChange: () => void) {
   const media = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -26,13 +25,9 @@ export function FadeIn({
 }) {
   const animate = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 
-  if (!animate) {
-    return <div className={className}>{children}</div>;
-  }
-
   return (
-    <BlurFade className={className} duration={0.4} offset={0} blur="0px">
+    <div className={[className, animate ? "fade-in" : ""].filter(Boolean).join(" ")}>
       {children}
-    </BlurFade>
+    </div>
   );
 }
