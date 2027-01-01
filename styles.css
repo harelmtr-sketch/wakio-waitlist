@@ -1,0 +1,255 @@
+:root {
+  --bg: #faf2dd;
+  --card: #fffdf7;
+  --row: #fff6d8;
+  --ink: #1b1b20;
+  --muted: #5f584c;
+  --peach: #f0a06a;
+  --line: #ead9a8;
+  --hero-fade: #f6e7b0;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100dvh;
+}
+
+.page {
+  width: min(100%, 430px);
+  margin: 0 auto;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+.hero {
+  min-height: calc(100dvh - 56px);
+  padding: 36px 24px 28px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  background-color: #e6c43a;
+  background-image:
+    linear-gradient(to bottom, rgba(230, 196, 58, 0.08), rgba(246, 231, 176, 0.18) 62%, var(--bg) 100%),
+    url("/assets/hero-day.jpg");
+  background-size: cover;
+  background-position: center 35%;
+}
+
+.hero-icon {
+  width: 72px;
+  height: 72px;
+  border-radius: 18px;
+  display: block;
+  margin-bottom: 18px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 48px;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  font-weight: 800;
+}
+
+.pitch {
+  margin: 16px 0 0;
+  max-width: 20.5rem;
+  font-size: 17px;
+  line-height: 1.45;
+  font-weight: 500;
+}
+
+.btn {
+  appearance: none;
+  border: 0;
+  width: 100%;
+  margin-top: 28px;
+  min-height: 52px;
+  padding: 14px 18px;
+  border-radius: 16px;
+  background: var(--peach);
+  color: var(--ink);
+  font: inherit;
+  font-size: 17px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+.text-link {
+  display: inline-block;
+  margin-top: 16px;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.panel {
+  flex: 1;
+  padding: 28px 22px 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+.panel[hidden],
+.hero[hidden] {
+  display: none;
+}
+
+.panel-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 28px;
+}
+
+.mini-icon {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+}
+
+.progress {
+  margin: 0;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.question,
+.panel h2 {
+  margin: 0 0 22px;
+  font-size: 28px;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+  font-weight: 800;
+}
+
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.option {
+  appearance: none;
+  width: 100%;
+  min-height: 58px;
+  padding: 16px 18px;
+  border: 0;
+  border-radius: 16px;
+  background: var(--card);
+  color: var(--ink);
+  font: inherit;
+  font-size: 17px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  box-shadow: 0 1px 0 rgba(27, 27, 32, 0.04);
+}
+
+.option:active,
+.option[aria-pressed="true"] {
+  background: var(--row);
+}
+
+.back {
+  appearance: none;
+  border: 0;
+  background: none;
+  margin-top: 22px;
+  padding: 8px 0;
+  align-self: flex-start;
+  color: var(--muted);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.lede {
+  margin: -8px 0 24px;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+input[type="email"] {
+  width: 100%;
+  min-height: 52px;
+  padding: 12px 16px;
+  border: 1.5px solid var(--line);
+  border-radius: 16px;
+  background: var(--card);
+  color: var(--ink);
+  font: inherit;
+  font-size: 16px;
+}
+
+input[type="email"]:focus {
+  outline: 2px solid #e0c36a;
+  outline-offset: 1px;
+}
+
+.error {
+  margin: 8px 0 0;
+  color: #8a3b12;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.success .text-link {
+  margin-top: 8px;
+}
+
+.footer {
+  padding: 18px 22px calc(18px + env(safe-area-inset-bottom));
+  text-align: center;
+}
+
+.footer a {
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+@media (min-width: 431px) {
+  body {
+    background: #f3e6c0;
+  }
+
+  .page {
+    background: var(--bg);
+    box-shadow: 0 0 0 1px rgba(27, 27, 32, 0.04);
+  }
+}
